@@ -22,7 +22,7 @@ Seguidamente configuraremos la api cli de google:
 
 y ya estaríamos listos para replicar el contenido: 
  
-    gsutil rsync -rdm www/ gs://senda-desa-rlunaro/
+    gsutil rsync -rdm www/ gs://NAME-OF-STORAGE/
 
 
 ## Instrucciones para desplegar aplicación Android
