@@ -88,5 +88,22 @@ Y la MainActivity del proyecto android hay que dejarla así:
     
       }
 
+### Cambiaremos nuestro fichero ```.gitignore``` para que permita subir estos ficheros 
+
+Abriremos el fichero ```.gitignore``` y donde pone: 
+
+    /android
+
+deberemos poner: 
+
+    /android
+    !/android/app/src/main/AndroidManifest.xml
+    !/android/app/src/main/java/io/ionic/starter/MainActivity.java
+
+Es decir, los ficheros ```AndroidManifest.xml``` y ```MainActivity.java``` **a partir de ahora** se 
+controlarán en github: se subirán con el resto de cambios y se bajarán en las pull requests. 
+
+Esto es para permitir trazar en github los cambios que se han efectuado a dichos ficheros. 
+
 
 
