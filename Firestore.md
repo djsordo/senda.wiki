@@ -20,7 +20,7 @@ Por ejemplo, este código para borrar un equipo:
         })
       })
 
-**No va a funcionar si ```deleteDoc``` está importado de ```firebase/firestore```.
+**No va a funcionar** si ```deleteDoc``` está importado de ```firebase/firestore```.
 
 **REGLA DE ORO:** todas las funciones las importaremos de 
 ```@angular/fire/firestore```. Si nos decidimos a usar 
