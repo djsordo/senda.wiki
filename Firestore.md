@@ -75,6 +75,34 @@ significativas).
 Afortunadamente, podemos suponer que la codificación 
 de los textos nos la da resuelta javascript. 
 
+## Hacer un test (un fichero .spec.ts)
+
+No hace falta levantar la aplicación para ver si añadir un documento
+está funcionando.... es más, si construimos un test, en cualquier 
+momento podemos volver al test y verificar si con un 
+cambio no hemos roto nada. 
+
+### Esqueleto del test
+
+    fdescribe( 'PruebasDeMiServicio', () => {
+
+    let miServicio : TU-CLASE-DE-SERVICIO-AQUI;
+
+    beforeEach( () => {
+        TestBed.configureTestingModule({
+        imports: [ provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+            provideFirestore(() => getFirestore()) ]
+        });
+        miServicio = TestBed.inject( TU-CLASE-DE-SERVICIO-AQUI );
+    });
+
+    });
+
+Debe reemplazarse ```TU-CLASE-DE-SERVICIO-AQUI``` por la clase que 
+se quiera testar. La variable ```miServicio``` representará el 
+servicio bajo pruebas, puede ponerse el nombre que queramos. 
+
+
 ## Documentación
 
 [https://firebase.google.com/docs/firestore](https://firebase.google.com/docs/firestore)
