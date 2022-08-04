@@ -22,9 +22,7 @@ Por ejemplo, este código para borrar un equipo:
 
 **No va a funcionar** si ```deleteDoc``` está importado de ```firebase/firestore```.
 
-**REGLA DE ORO:** todas las funciones las importaremos de 
-```@angular/fire/firestore```. Si nos decidimos a usar 
-```firebase/firestore```, lo mejor es no usar nada de 
+**REGLA DE ORO:** sugiero que todas las funciones las importaremos de 
 ```@angular/fire/firestore```.
 
 ## Nota número dos: algunos ejemplos
