@@ -1,4 +1,21 @@
 
+# Crear entradas de firestore con nuestros propios id's
+
+Si usamos la función ```addDoc``` de firestore, ésta creará un 
+id propio que no informa mucho, por ejemplo ```eC38vvLRv9JNYBKAno60```. 
+
+En cambio, si usamos ```setDoc``` le podemos poner el id que queramos, 
+siempre y cuando tenga letras y números... para este fin he creado 
+la función ```make_id```. Usarla es sencillo: 
+
+Por ejemplo, los literales ```Raúl Luna``` quedarian convertidos en `raul_luna`, 
+permitiendo que se cree un id con ese valor perfectamente. Para invocarlo: 
+
+    import { make_id } from 'string-util';
+
+    make_id( 'esto', 'es', 'una', 'prueba' ) => 'esto_es_una_prueba'
+
+
 
 # Sobre localStorage y testabilidad de la aplicación
 
