@@ -105,5 +105,30 @@ controlarán en github: se subirán con el resto de cambios y se bajarán en las
 
 Esto es para permitir trazar en github los cambios que se han efectuado a dichos ficheros. 
 
+# Cara a salir a producción
+
+## Hay que cambiar el nivel mínimo del SDK
+
+Abriremos el fichero ```build.gradle``` y cambiaremos esta entrada: 
+
+        targetSdkVersion rootProject.ext.targetSdkVersion
+
+Para que solicite el nivel mínimo del SDK que la tienda requiere ahora, 
+que es el 31: 
+
+        targetSdkVersion 31 // rootProject.ext.targetSdkVersion
+
+## Hay que crear un almacén de certificados y un certificado
+
+Este paso se hace automáticamente desde Android Studio, y **muy importante**, 
+tenemos que dejar el almacén de certificados en una ruta que **no** se suba a
+github, ya que contiene las claves privadas y es un riesgo de seguridad. 
+
+## Cambiar la build variant a Debug
+
+Otra cosa que es conveniente cuando salgamos a producción-producción, es 
+cambiar la build variant a ```Release```: esto garantizará que el código 
+se optimiza para rendimiento y tamaño, y no para proporcionar mensajes 
+de error floridos. 
 
 
