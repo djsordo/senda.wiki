@@ -1,7 +1,5 @@
 
-# Notas
-
-## Despliegue como aplicación web
+# Despliegue como aplicación web
 
 
     ionic build \
@@ -25,7 +23,7 @@ y ya estaríamos listos para replicar el contenido:
     gsutil rsync -rdm www/ gs://NAME-OF-STORAGE/
 
 
-## Instrucciones para desplegar aplicación Android
+# Instrucciones para desplegar aplicación Android
 
 
     npm install -g native-run cordova-res
@@ -45,7 +43,7 @@ El fichero ``.apk`` se quedará en:
 
     $PROJECT_HOME/android/app/build/outputs/apk/debug/
 
-## Añadiendo text-to-speech
+# Añadiendo text-to-speech
 
     npm install @capacitor-community/speech-recognition
 
@@ -88,7 +86,7 @@ Y la MainActivity del proyecto android hay que dejarla así:
     
       }
 
-### Cambiaremos nuestro fichero ```.gitignore``` para que permita subir estos ficheros 
+## Cambiaremos nuestro fichero ```.gitignore``` para que permita subir estos ficheros 
 
 Abriremos el fichero ```.gitignore``` y donde pone: 
 
@@ -105,7 +103,47 @@ controlarán en github: se subirán con el resto de cambios y se bajarán en las
 
 Esto es para permitir trazar en github los cambios que se han efectuado a dichos ficheros. 
 
-# Cara a salir a producción
+# Desplegar la versión web
+
+## Sólo la primera vez: instalar firebase-tools
+
+Para ello es preciso instalarse la herramienta de linea de comandos 
+```firebase cli```. La mejor opcion para ello es usar npm, pero para 
+no contaminar el proyecto instalando otra dependencia en el 
+```node_modules``` del proyecto, lo mejor es buscar una carpeta 
+donde haremos nuestra instalacion. Para nuestro caso, he elegido 
+```c:\app\firebase-cli```. 
+
+Una vez en la carpeta, ejecutaremos: 
+
+    C:\app\firebase-cli> npm install firebase-tools
+
+El comando ```firebase``` quedará instalado en 
+```c:\app\firebase-cli\node_modules\.bin\firebase.cmd```
+o bien ```firebase.ps1```. 
+
+## Ejecutar el comando deploy_web.ps1 o deploy_web.sh
+
+El comando que despliega la web es deploy_web: basta con 
+ejecutar la versión de tu sistema operativo (```deploy_web.ps1``` o 
+```deploy_web.sh```) para que se ejecute. 
+
+Puedes echar un vistazo al comando: tampoco es que sea 
+_rocket science_ precisamente. 
+
+**Para que se pueda ejecutar desde cualquier parte en el terminal,**
+lo que tenemos que hacer es crear una entrada en el ```PATH``` 
+de nuestro ordenador. 
+
+# Generar fichero *.aab para salir a producción
+
+La tienda de google exige que se suba un fichero *.aab (application bundle). Al parecer
+es un fichero que tiene todo lo necesario para construir, pero que la construcción 
+la hará la play store, y no nosotros: ellos se encargarán de hacer varios ficheros *.apk
+específicos para cada versión de movil. 
+
+La generación de un _application bundle_ es sencilla: basta indicarlo en el 
+android studio.  
 
 ## Hay que cambiar el nivel mínimo del SDK
 
