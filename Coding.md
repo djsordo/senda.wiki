@@ -105,7 +105,7 @@ funcionalidad real, accediendo de verdad a ```localStorage```:
 
     }
 
-## Paso 2: declarar el componente para que cada vez que se registre, llame al servicio real y no al mock 
+### Paso 2: declarar el componente para que cada vez que se registre, llame al servicio real y no al mock 
 
 **Ahora viene la magia**: cuando vayamos a usar esta clase en nuestra 
 aplicación, la declararemos así:

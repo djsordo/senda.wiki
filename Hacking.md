@@ -1,29 +1,6 @@
 
-# Despliegue como aplicación web
 
-
-    ionic build \
-    --engine=browser \
-    --platform=android
-
-Vamos a crear un bucket en cloud storage, le tenemos que dar 
-todos los permisos y además crear un balanceador. Una vez 
-hecho todo eso, tenemos que bajarnos la api cli de google y 
-configurar nuestras credenciales.
-
-
-Seguidamente configuraremos la api cli de google:
-
-    gcloud config set account YOUR-GOOGLE-ACCOUNT@gmail.com
-    gcloud auth login
-    gcloud config set project YOUR-PROJECT-NAME
-
-y ya estaríamos listos para replicar el contenido: 
- 
-    gsutil rsync -rdm www/ gs://NAME-OF-STORAGE/
-
-
-# Instrucciones para desplegar aplicación Android
+# Instrucciones para compilar y desplegar aplicación Android
 
 
     npm install -g native-run cordova-res
