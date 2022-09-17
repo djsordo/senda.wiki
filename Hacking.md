@@ -1,7 +1,23 @@
-
-
 # Instrucciones para compilar y desplegar aplicación Android
 
+Aunque [Ionic](https://ionicframework.com/) nos va a hacer gran parte del trabajo, 
+hay ajustes que hacer para poder generar una aplicación para android. 
+
+Hay dos opciones para crear una aplicación android: 
+
+  * **Crear un ```.apk```**: es decir, se genera un fichero .apk que 
+  es la aplicación. Ésta puede instalarse directamente en un movil 
+  sencillamente cargandola en el movil (y configurando el movil 
+  para saltarse toda la seguridad). Para depurar la aplicación es la
+  mejor forma
+  * **Crear un bundle (fichero ```.aab```)**: esta forma de empaquetar
+  la aplicación permite subirla a la teletienda de google. La play store 
+  de google es mucho más exigente respecto a qué configuraciones debe 
+  tener el proyecto: exige un cierto nivel de api y exige que vaya 
+  firmado por un certificado digital; pero si queremos llegar al gran 
+  público es lo que hay que hacer
+
+## Generar un fichero ```.apk```
 
     npm install -g native-run cordova-res
 
@@ -19,6 +35,57 @@ la aplicación.
 El fichero ``.apk`` se quedará en: 
 
     $PROJECT_HOME/android/app/build/outputs/apk/debug/
+
+
+## Generar fichero *.aab para salir a producción
+
+La tienda de google exige que se suba un fichero *.aab (application bundle). Al parecer
+es un fichero que tiene todo lo necesario para construir, pero que la construcción 
+la hará la play store, y no nosotros: ellos se encargarán de hacer varios ficheros *.apk
+específicos para cada versión de movil. 
+
+La generación de un _application bundle_ es sencilla: basta indicarlo en el 
+android studio.  
+
+### Hay que cambiar el nivel mínimo del SDK
+
+Tenemos un fichero ```variables.gradle``` que contiene estos valores: 
+
+    minSdkVersion = 21
+    compileSdkVersion = 30
+    targetSdkVersion = 30
+
+Y deberemos cambiarlos al mínimo que solicite la _Play Store_. En este 
+momento (17/09) es el 31:
+
+    minSdkVersion = 21
+    compileSdkVersion = 30 # cambiar aquí
+    targetSdkVersion = 31 # cambiar aqui
+
+Además hay que abrir el fichero ```AndroidManifest.xml``` y añadir la 
+entrada ```android:exported```: 
+
+        <activity
+            android:exported="true" <!-- AÑADIR ESTO -->
+            android:configChanges="...."
+            android:name="io.ionic.starter.MainActivity"
+            android:label="@string/title_activity_main"
+
+### Hay que crear un almacén de certificados y un certificado
+
+Este paso se hace automáticamente desde Android Studio, y **muy importante**, 
+tenemos que dejar el almacén de certificados en una ruta que **no** se suba a
+github, ya que contiene las claves privadas y es un riesgo de seguridad. 
+
+### Cambiar la build variant a Debug
+
+Otra cosa que es conveniente cuando salgamos a producción-producción, es 
+cambiar la build variant a ```Release```: esto garantizará que el código 
+se optimiza para rendimiento y tamaño, y no para proporcionar mensajes 
+de error floridos. 
+
+
+
 
 # Añadiendo text-to-speech
 
@@ -110,39 +177,4 @@ _rocket science_ precisamente.
 **Para que se pueda ejecutar desde cualquier parte en el terminal,**
 lo que tenemos que hacer es crear una entrada en el ```PATH``` 
 de nuestro ordenador. 
-
-# Generar fichero *.aab para salir a producción
-
-La tienda de google exige que se suba un fichero *.aab (application bundle). Al parecer
-es un fichero que tiene todo lo necesario para construir, pero que la construcción 
-la hará la play store, y no nosotros: ellos se encargarán de hacer varios ficheros *.apk
-específicos para cada versión de movil. 
-
-La generación de un _application bundle_ es sencilla: basta indicarlo en el 
-android studio.  
-
-## Hay que cambiar el nivel mínimo del SDK
-
-Abriremos el fichero ```build.gradle``` y cambiaremos esta entrada: 
-
-        targetSdkVersion rootProject.ext.targetSdkVersion
-
-Para que solicite el nivel mínimo del SDK que la tienda requiere ahora, 
-que es el 31: 
-
-        targetSdkVersion 31 // rootProject.ext.targetSdkVersion
-
-## Hay que crear un almacén de certificados y un certificado
-
-Este paso se hace automáticamente desde Android Studio, y **muy importante**, 
-tenemos que dejar el almacén de certificados en una ruta que **no** se suba a
-github, ya que contiene las claves privadas y es un riesgo de seguridad. 
-
-## Cambiar la build variant a Debug
-
-Otra cosa que es conveniente cuando salgamos a producción-producción, es 
-cambiar la build variant a ```Release```: esto garantizará que el código 
-se optimiza para rendimiento y tamaño, y no para proporcionar mensajes 
-de error floridos. 
-
 

@@ -1,4 +1,18 @@
 
+# Fechas con sentido
+
+La funcion ```formatDateUtil``` convierte un dato fecha de javascript en 
+una cadena de texto como "mañana (03/04)", o "hace una hora (16:05)". 
+
+Su uso es relativamente simple: 
+
+     import { formatDateUtil } from './string-util';
+
+     formatDateUtil( tomorrow ) -> retorna "mañana (dd/mm)"
+
+Más adelante seguramente se cambie para que en lugar de un dato tipo ```Date```
+coja un dato tipo ```timestamp```, que tiene más sentido.
+
 # Crear entradas de firestore con nuestros propios id's
 
 Si usamos la función ```addDoc``` de firestore, ésta creará un 
