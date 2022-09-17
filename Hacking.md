@@ -119,8 +119,7 @@ Una vez en la carpeta, ejecutaremos:
     C:\app\firebase-cli> npm install firebase-tools
 
 El comando ```firebase``` quedará instalado en 
-```c:\app\firebase-cli\node_modules\.bin\firebase.cmd```
-o bien ```firebase.ps1```. 
+```c:\app\firebase-cli\node_modules\.bin\firebase.cmd```. 
 
 ## Ejecutar el comando deploy_web.ps1 o deploy_web.sh
 
