@@ -21,13 +21,15 @@ Hay dos opciones para crear una aplicación android:
 
     npm install -g native-run cordova-res
 
-    ionic cap add ios 
-    ionic cap add android
-    ionic cap copy
+    ionic capacitor add ios 
+    ionic capacitor add android
+    ionic capacitor build
+    ionic capacitor copy
+    ionic capacitor sync
 
 Cada vez que hagamos cambios: 
 
-     ionic cap sync
+     ionic capacitor sync
 
 Luego hay que abrir con android studio el proyecto y compilar 
 la aplicación. 
@@ -37,15 +39,31 @@ El fichero ``.apk`` se quedará en:
     $PROJECT_HOME/android/app/build/outputs/apk/debug/
 
 
-## Generar fichero *.aab para salir a producción
+## Generar un *.aab para subir a google play store
 
-La tienda de google exige que se suba un fichero *.aab (application bundle). Al parecer
-es un fichero que tiene todo lo necesario para construir, pero que la construcción 
-la hará la play store, y no nosotros: ellos se encargarán de hacer varios ficheros *.apk
+En este caso los requisitos aumentan: es preciso generar un fichero ```*.aab``` 
+(_application bundle_) y además, debe cumplir una serie de requisitos: 
+
+  * debe de ir firmado digitalmente
+  * el paquete por defecto no puede llamarse "io.ionic.starter"
+
+Al parecer el fichero ```*.aab``` es un fichero que tiene todo lo 
+necesario para construir, pero que la construcción 
+la hará la play store, y no nosotros: ellos se encargarán 
+de hacer varios ficheros *.apk
 específicos para cada versión de movil. 
 
 La generación de un _application bundle_ es sencilla: basta indicarlo en el 
-android studio.  
+android studio: cuando es la primera vez, éste nos solicitará crear una
+clave privada nueva que podemos guardar en el almacen de certificados de 
+nuestra elección. 
+
+
+### Hay que crear un almacén de certificados y un certificado
+
+Este paso se hace automáticamente desde Android Studio, y **muy importante**, 
+tenemos que dejar el almacén de certificados en una ruta que **no** se suba a
+github, ya que contiene las claves privadas y es un riesgo de seguridad. 
 
 ### Hay que cambiar el nivel mínimo del SDK
 
@@ -71,19 +89,31 @@ entrada ```android:exported```:
             android:name="io.ionic.starter.MainActivity"
             android:label="@string/title_activity_main"
 
-### Hay que crear un almacén de certificados y un certificado
+### Quitar las referencias a ```io.ionic.starter```
 
-Este paso se hace automáticamente desde Android Studio, y **muy importante**, 
-tenemos que dejar el almacén de certificados en una ruta que **no** se suba a
-github, ya que contiene las claves privadas y es un riesgo de seguridad. 
+Un error bastante frecuente es dejar ciertas configuraciones del proyecgto 
+como están: al subir el fichero ```.aab``` a la play store, responderá
+con el error de que el paquete ```io.ionic.starter``` ya se encuentra 
+registrado. 
 
-### Cambiar la build variant a Debug
+Afortunadamente en [esta página](https://capacitorjs.com/docs/android/configuration?__hstc=57877749.eb7a9a1666833763853794abbee018fb.1657870041256.1663430551015.1663490569831.93&__hssc=57877749.2.1663490569831&__hsfp=1718086035&_gl=1*zfz0g*_ga*Njg5NTM1NzI1LjE2NTU3NTA0NTc.*_ga_REH9TJF6KF*MTY2MzQ5MDU2OS4xMTUuMS4xNjYzNDkxMTc1LjAuMC4w#changing-app-id)
+explica cómo hacer el cambio. Resumiendolo mucho: 
 
-Otra cosa que es conveniente cuando salgamos a producción-producción, es 
-cambiar la build variant a ```Release```: esto garantizará que el código 
-se optimiza para rendimiento y tamaño, y no para proporcionar mensajes 
-de error floridos. 
+  1. localizar el fichero ```android/app/build.gradle``` y cambiar el valor
+  ```applicationId```: 
 
+         defaultConfig {
+         -       applicationId "io.ionic.starter"
+         +       applicationId "com.mycompany.myapp"
+
+
+Localizar el fichero ```android/app/main/res/values/strings.xml``` y cambiar 
+la entrada package_name y posiblemente la entrada app_name: 
+
+    <string name="app_name">senda</string> <!-- CAMBIAR AQUI -->
+    <string name="title_activity_main">senda</string>
+    <string name="package_name">com.sendaestadisticas</string>
+    <string name="custom_url_scheme">com.sendaestadisticas</string> <!-- CAMBIAR AQUI -->
 
 
 
