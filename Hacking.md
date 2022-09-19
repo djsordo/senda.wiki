@@ -91,6 +91,18 @@ entrada ```android:exported```:
 
 ### Quitar las referencias a ```io.ionic.starter```
 
+
+**IMPORTANTE**: PARA LA PROXIMA GENERACION, PROBAR A CAMBIAR ESTE 
+FICHERO: ```capacitor.config.ts```.
+
+    const config: CapacitorConfig = {
+    appId: 'io.ionic.starter',
+    appName: 'senda',
+    webDir: 'www',
+    bundledWebRuntime: false
+    };
+
+
 Un error bastante frecuente es dejar ciertas configuraciones del proyecgto 
 como están: al subir el fichero ```.aab``` a la play store, responderá
 con el error de que el paquete ```io.ionic.starter``` ya se encuentra 
@@ -104,7 +116,7 @@ explica cómo hacer el cambio. Resumiendolo mucho:
 
          defaultConfig {
          -       applicationId "io.ionic.starter"
-         +       applicationId "com.mycompany.myapp"
+         +       applicationId "com.sendaestadisticas"
 
 
 Localizar el fichero ```android/app/main/res/values/strings.xml``` y cambiar 
