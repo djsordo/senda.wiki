@@ -29,7 +29,7 @@ Hay dos opciones para crear una aplicación android:
 
 Cada vez que hagamos cambios: 
 
-     ionic capacitor sync
+     ionic capacitor sync --configuration=production
 
 Luego hay que abrir con android studio el proyecto y compilar 
 la aplicación. 
