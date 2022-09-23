@@ -89,6 +89,28 @@ entrada ```android:exported```:
             android:name="io.ionic.starter.MainActivity"
             android:label="@string/title_activity_main"
 
+### Añadir en AndroidManifest.xml el permiso especial ad_id
+
+Cuando estamos compilando para el nivel de api 33 (y supongo que
+superiores), es preciso añadir un permiso especial en nuestro 
+fichero AndroidManifest.xml: 
+
+    <!-- Permissions -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    + <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+  
+### Subimos el código de la versión 
+
+Localizaremos el fichero ```android/app/build.gradle``` y le 
+subiremos el número a la versión: 
+
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 3
+        versionName "1.1.1"
+
+
 ### Quitar las referencias a ```io.ionic.starter```
 
 
