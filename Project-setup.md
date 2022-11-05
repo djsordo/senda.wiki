@@ -37,8 +37,7 @@ desarrollo y otro para producción, sin ésto no se puede continuar.
 
 El modelo de datos de firestore no se incluye aquí. 
 
-## La instalación de ionic es local, por lo que hay que
-crear una ruta en el PATH 
+## Crear una ruta para acceder a ionic en el PATH 
 
 Hemos preferido que la instalación de ionic y de angular 
 sean locales al proyecto: esto puede permitir que 
@@ -61,3 +60,15 @@ y hacer una configuración equivalente en otro entorno.
     ionic serve
 	
 Ejecutará el proyecto y nos permitirá trabajar con él. 
+
+## Configurar la carpeta ```/scripts``` 
+
+La carpeta ```scripts``` del proyecto también precisa de 
+configuración: 
+
+    SENDA_HOME> cd scripts
+	SENDA_HOME\scripts> npm install
+	
+Con esto permitiremos que algunos comandos de mantenimiento 
+que ahí se alojan se puedan ejecutar sin problemas. 
+
