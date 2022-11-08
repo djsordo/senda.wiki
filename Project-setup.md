@@ -72,3 +72,12 @@ configuración:
 Con esto permitiremos que algunos comandos de mantenimiento 
 que ahí se alojan se puedan ejecutar sin problemas. 
 
+## Instalar aplicaciones de google: firebase-cli, gsutil 
+
+### firebase-cli
+
+En este caso tenemos dos opciones: podemos usar la consola web que hay
+en la propia consola de google o bien podemos descargarnos 
+nosotros la herramienta. 
+
+
