@@ -78,6 +78,7 @@ PS C:\senda> git config user.email "TU-CORREO-ELECTRONICO-AQUI"
 PS C:\senda> git config user.name "TU-NOMBRE-AQUI"
 ```
 
+
 ## Personalizamos y configuramos 
 
 En el proyecto hay una carpeta ```private``` que no es pública: no está 
@@ -118,7 +119,28 @@ registrado como una dependencia de desarrollo, por lo que nuestro
 ordenador no se contamina con una instalación de ionic que podría 
 colisionar con otros proyectos. 
 
+## Nos logamos en firebase (necesario para hacer despliegues)
 
+Tras ejecutar ```config.ps1``` ya podemos acceder al comando ```firebase```
+ya que ahora se encuentra dentro del propio proyecto. Vamos a ver la 
+versión: 
+
+```
+[senda] C:\senda> firebase --version 
+11.30.0
+```
+
+y nos logamos: 
+
+```
+[senda] C:\senda> firebase login --no-localhost
+```
+
+Y serguimos las instrucciones que nos solicitará. 
+
+![alt text](img/image03.png)
+
+![alt text](img/image04.png)
 
 
 ## Cómo será nuestro día a día en senda
@@ -131,6 +153,61 @@ PS C:\senda> . .\private\config.ps1
 [senda] C:\senda>
 ```
 
+### Trabajo con ramas en git
+
+No vamos a complicarnos la vida con muchas ramas en git, pero **una recomendación
+saludable** es crearnos nuestra propia rama y trabajar en ella: 
+
+```
+PS C:\senda> git branch mi_usuario
+PS C:\senda> git checkout mi_usuario
+```
+
+Aquí la rama se llama ```mi_usuario```.
+
+**Cuando tengamos un cambio listo**, lo mejor es traernos las novedades que haya 
+en la rama principal, para resolver posibles conflictos en nuestra rama: 
+
+
+
+```
+PS C:\senda> git pull origin main
+```
+
+A partir de aquí podemos resolver todos los conflictos que se presenten y arreglar 
+los errores que se nos presenten por los cambios que hayan hecho otros compañeros. 
+Una vez que lo tengamos "fino", pasamos nuestro desarrollo a la rama principal:
+
+
+```
+PS C:\senda> git checkout main
+PS C:\senda> git merge mi_usuario
+```
+
+En esta fase _no se producirán errores_, ya que los deberíamos haber resuelto en la 
+fase anterior. 
+
+Y cuando estemos confortables, podemos subir a github de vuelta nuestros cambios: 
+
+```
+PS C:\senda> git push origin main
+```
+
+volvemos a nuestra rama y vuelta a empezar: 
+
+```
+PS C:\senda> git checkout mi_usuario
+```
+
+
+### Desplegar version web en desarrollo
+
+```
+[senda] C:\senda> .\scripts\deploy_web.ps1 desa
+....
+Project Console: https://console.firebase.google.com/project/sendaestadisticas-com-desa/overview
+Hosting URL: https://sendaestadisticas-com-desa.web.app
+```
 
 
 
